@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>لینک‌دونی من | ثبت و انتشار کانال، گروه، ربات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fe 0%, #eef2f9 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* انیمیشن‌های آیفونی اضافه شد */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* هدر با قابلیت ناپدید شدن در اسکرول - تغییر کرد */
+        .modern-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 0 30px 30px;
+            margin: 0;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .modern-header.hide {
+            transform: translateY(-100%);
+        }
+
+        /* بنر تبلیغاتی بالای هدر - فاصله اضافه شد */
+        .top-banner {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0.8rem;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            margin-top: 70px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .top-banner:hover {
+            opacity: 0.95;
+        }
+
+        .top-banner-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .top-banner-text {
+            font-size: 1rem;
+        }
+
+        .top-banner-btn {
+            background: white;
+            color: #764ba2;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h2 {
+            background: linear-gradient(125deg, #ff7e5e, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 400px;
+            min-width: 250px;
+        }
+
+        .search-wrapper {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 0.3rem 0.3rem 0.3rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 126, 94, 0.2);
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            border: none;
+            padding: 0.7rem;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-wrapper button {
+            background: linear-gradient(95deg, #ff7e5e, #ff936b);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d3e50;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links a:hover {
+            background: #ff7e5e;
+            color: white;
+        }
+
+        .btn-add, .btn-notif {
+            background: linear-gradient(95deg, #ff7e5e, #ff936b);
+            color: white !important;
+            box-shadow: 0 5px 12px rgba(255, 126, 94, 0.25);
+        }
+
+        .btn-notif {
+            background: linear-gradient(95deg, #4a90e2, #357abd);
+            box-shadow: 0 5px 12px rgba(74, 144, 226, 0.25);
+        }
+
+        /* ---------- برچسب‌های اسلایدر ---------- */
+        .tags-slider-container {
+            max-width: 1400px;
+            margin: 6rem auto 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .tags-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tags-header h2 {
+            font-size: 1.3rem;
+            color: #2d3e50;
+            font-weight: 700;
+        }
+
+        .tags-scroll {
+            display: flex;
+            gap: 0.8rem;
+            overflow-x: auto;
+            padding: 1rem 0.5rem;
+            scroll-behavior: smooth;
+            white-space: nowrap;
+            cursor: grab;
+        }
+
+        .tags-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .tags-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .tags-scroll::-webkit-scrollbar-thumb {
+            background: #ff7e5e;
+            border-radius: 10px;
+        }
+
+        .tag-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2d3e50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 126, 94, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            white-space: nowrap;
+        }
+
+        .tag-item:hover {
+            background: #ff7e5e;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 126, 94, 0.3);
+        }
+
+        .tag-item.active {
+            background: linear-gradient(95deg, #ff7e5e, #ff936b);
+            color: white;
+            border-color: #ff7e5e;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .big-banner {
+            background: linear-gradient(135deg, #ff7e5e, #feb47b);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 15px 30px rgba(255, 126, 94, 0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .big-banner h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .big-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* پاپ آپ اعلانات با طراحی گفتگو - انیمیشن اضافه شد */
+        .notif-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInScale 0.3s ease;
+        }
+
+        .notif-modal.show {
+            display: flex;
+        }
+
+        .notif-modal-content {
+            background: white;
+            border-radius: 2rem;
+            width: 90%;
+            max-width: 900px;
+            height: 80vh;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* سمت راست: لیست گفتگوها */
+        .notif-sidebar {
+            width: 35%;
+            background: #f8fafc;
+            border-left: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notif-sidebar-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: bold;
+            background: white;
+        }
+
+        .notif-chat-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .notif-chat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .notif-chat-item:hover {
+            background: #f1f5f9;
+        }
+
+        .notif-chat-item.active {
+            background: rgba(74, 144, 226, 0.1);
+            border-right: 3px solid #4a90e2;
+        }
+
+        .notif-chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7e5e, #feb47b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .notif-chat-info {
+            flex: 1;
+        }
+
+        .notif-chat-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .notif-chat-last {
+            font-size: 0.7rem;
+            color: #8e9eae;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* سمت چپ: نمایش پیام‌ها (بدون کادر ارسال) */
+        .notif-messages-area {
+            width: 65%;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+
+        .notif-messages-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: white;
+        }
+
+        .notif-messages-header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7e5e, #feb47b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .notif-messages-header-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .notif-messages-header-info p {
+            font-size: 0.7rem;
+            color: #8e9eae;
+        }
+
+        .notif-messages-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .notif-message-item {
+            display: flex;
+            max-width: 80%;
+        }
+
+        .notif-message-item.received {
+            align-self: flex-start;
+        }
+
+        .notif-message-bubble {
+            background: #f1f5f9;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            color: #1e293b;
+            border-bottom-right-radius: 0.2rem;
+        }
+
+        /* بدون کادر ارسال پیام در اعلانات */
+
+        /* پاپ آپ فرم - انیمیشن اضافه شد */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInScale 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #f1f5f9;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #ff7e5e;
+            color: white;
+        }
+
+        .detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInScale 0.3s ease;
+        }
+
+        .detail-modal.show {
+            display: flex;
+        }
+
+        .detail-modal-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1.5px solid #e2e8f0;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #ff7e5e;
+            outline: none;
+        }
+
+        .image-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 0.5rem;
+            border: 3px solid #ff7e5e;
+        }
+
+        .package-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .package-btn {
+            background: #f1f5f9;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border: 1.5px solid #e2e8f0;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .package-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .package-btn.selected {
+            background: #ff7e5e;
+            color: white;
+            border-color: #ff7e5e;
+        }
+
+        .submit-btn {
+            background: linear-gradient(95deg, #ff7e5e, #ff9a6e);
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        /* کارت‌ها */
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-right: 5px solid #ff7e5e;
+            padding-right: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cards-scroll-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+
+        .cards-scroll-x {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0.5rem 1.5rem;
+            scroll-behavior: smooth;
+            cursor: grab;
+            scroll-snap-type: x mandatory;
+        }
+
+        .cards-scroll-x::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .cards-scroll-x::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .cards-scroll-x::-webkit-scrollbar-thumb {
+            background: #ff7e5e;
+            border-radius: 10px;
+        }
+
+        .card-item {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #ffefe3;
+            cursor: pointer;
+            position: relative;
+            scroll-snap-align: start;
+            animation: fadeInScale 0.5s ease;
+        }
+
+        .card-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            border-color: #ff7e5e;
+        }
+
+        .vip-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .social-badge {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .avatar-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            background: #f0f4fa;
+            border: 3px solid #ffefe3;
+        }
+
+        .card-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: #5b6e8c;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        /* استایل جدید برای آمار کارت - اضافه شد */
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.7rem;
+        }
+
+        .stat-view {
+            background: #f0f4fa;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            color: #475569;
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            background: #f0f4fa;
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            color: #475569;
+        }
+
+        /* حذف قیمت از کارت‌ها و پاپ آپ */
+        .price-badge {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #7c8ea0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #7c8ea0;
+        }
+
+        .icon-svg {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ریسپانسیو کامل - بهبود یافته */
+        @media (max-width: 768px) {
+            .modern-header {
+                border-radius: 0 0 20px 20px;
+            }
+            .header-container {
+                padding: 0.8rem 1rem;
+                flex-direction: column;
+            }
+            .header-search {
+                max-width: 100%;
+                width: 100%;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .category-title {
+                font-size: 1.3rem;
+            }
+            .card-item {
+                flex: 0 0 260px;
+            }
+            .big-banner h1 {
+                font-size: 1.5rem;
+            }
+            .big-banner p {
+                font-size: 0.9rem;
+            }
+            .tags-header h2 {
+                font-size: 1rem;
+            }
+            .tag-item {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            .modal-content, .detail-modal-content, .notif-modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            .form-grid {
+                gap: 1rem;
+            }
+            .notif-modal-content {
+                flex-direction: column;
+            }
+            .notif-sidebar {
+                width: 100%;
+                height: 40%;
+            }
+            .notif-messages-area {
+                width: 100%;
+                height: 60%;
+            }
+            .top-banner {
+                margin-top: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-item {
+                flex: 0 0 240px;
+                padding: 1rem;
+            }
+            .avatar-circle {
+                width: 70px;
+                height: 70px;
+            }
+            .card-name {
+                font-size: 0.9rem;
+            }
+            .card-desc {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .card-item {
+                flex: 0 0 300px;
+            }
+            .header-container {
+                padding: 1rem;
+            }
+        }
+        /* ==================== بخش بنر بالای هدر ==================== */
+/* بنر باید بالای هدر باشه و موقع اسکرول هدر بره پایین ولی بنر بمونه */
+.top-banner {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.8rem;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: fadeInUp 0.6s ease;
+}
+
+.top-banner:hover {
+    opacity: 0.95;
+}
+
+/* هدر که زیر بنر قرار میگیره */
+.modern-header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0 0 30px 30px;
+    margin: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.modern-header.hide {
+    transform: translateY(-100%);
+}
+
+/* فاصله برای محتوای اصلی که زیر هدر و بنر قرار بگیره */
+.tags-slider-container {
+    max-width: 1400px;
+    margin: 120px auto 2rem;
+    padding: 0 1.5rem;
+}
+
+/* ==================== رفع مشکل اتواسکرول صفحه ==================== */
+/* فقط کارت‌ها اسکرول بشن، نه کل صفحه */
+.cards-scroll-x {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1rem 0.5rem 1.5rem;
+    scroll-behavior: smooth;
+    cursor: grab;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* جلوگیری از اسکرول کل صفحه وقتی موس روی کارت‌هاست */
+.cards-scroll-x {
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+/* قفل کردن اسکرول صفحه وقتی روی کارت‌ها اسکرول میشه */
+body.no-scroll {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+/* ==================== تبلیغات شناور ==================== */
+.floating-ad {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    overflow: hidden;
+    animation: slideInRight 0.5s ease;
+    border: 1px solid rgba(255, 126, 94, 0.3);
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.floating-ad:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.floating-ad-media {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.floating-ad-content {
+    padding: 0.8rem;
+}
+
+.floating-ad-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: #1e293b;
+}
+
+.floating-ad-desc {
+    font-size: 0.7rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.floating-ad-btn {
+    background: linear-gradient(95deg, #ff7e5e, #ff936b);
+    color: white;
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
+}
+
+.floating-ad-btn:hover {
+    opacity: 0.8;
+}
+
+.close-floating {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.close-floating:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+/* ریسپانسیو برای تبلیغات شناور */
+@media (max-width: 768px) {
+    .floating-ad {
+        width: 240px;
+        bottom: 10px;
+        right: 10px;
+    }
+    .floating-ad-media {
+        height: 120px;
+    }
+    .top-banner {
+        top: 0;
+    }
+    .modern-header {
+        top: 50px;
+    }
+    .tags-slider-container {
+        margin-top: 110px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-ad {
+        width: 200px;
+    }
+    .floating-ad-media {
+        height: 100px;
+    }
+}
+/* ========== استایل ویجت پشتیبانی ========== */
+.support-widget {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 99999;
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+}
+
+/* دکمه شناور */
+.support-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: pulse 2s infinite;
+    position: relative;
+    z-index: 100000;
+}
+
+.support-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); }
+    50% { box-shadow: 0 8px 35px rgba(102, 126, 234, 0.7); }
+}
+
+/* منوی چت */
+.support-menu {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    height: 550px;
+    max-height: calc(100vh - 120px);
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideIn 0.4s ease;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.support-menu.open {
+    display: flex;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* هدر */
+.support-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 18px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.support-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.support-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.support-header-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.support-header-info p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.support-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.support-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* بدنه */
+.support-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8fafc;
+}
+
+/* فرم ثبت‌نام */
+.support-register h4 {
+    color: #1e293b;
+    margin-bottom: 25px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-field label.required::after {
+    content: " *";
+    color: #ef4444;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.form-field input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.support-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    transition: all 0.3s;
+}
+
+.support-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* بخش چت */
+.support-chat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 250px;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    max-width: 85%;
+    animation: msgAppear 0.3s ease;
+}
+
+.message.support {
+    align-self: flex-start;
+}
+
+.message.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+@keyframes msgAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.message.user .message-avatar {
+    background: #10b981;
+}
+
+.message-bubble {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.user .message-bubble {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.message-time {
+    font-size: 10px;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+/* بخش بازخورد با اموجی */
+.feedback-section {
+    text-align: center;
+    padding: 15px 10px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.feedback-section p {
+    margin-bottom: 15px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.emoji-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.emoji-item {
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.emoji-item:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.emoji-item.selected {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+/* کادر ورودی چت */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.chat-input:focus {
+    border-color: #667eea;
+}
+
+.chat-send {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.chat-send:hover {
+    transform: scale(1.05);
+}
+
+.chat-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* دکمه پایان چت */
+.end-chat-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: n10px;
+    transition: all 0.2s;
+}
+
+.end-chat-btn:hover {
+    background: #dc2626;
+}
+
+/* اعلان */
+.support-notification {
+    position: fixed;
+    bottom: 100px;
+    right: 100px;
+    background: #10b981;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 100001;
+    animation: slideNotify 0.5s ease;
+    font-size: 14px;
+}
+
+@keyframes slideNotify {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* رسپانسیو */
+@media (max-width: 480px) {
+    .support-menu {
+        width: calc(100vw - 30px);
+        height: 500px;
+        right: 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- بنر تبلیغاتی بالای هدر -->
+<div class="top-banner" onclick="window.open('https://t.me/linkdoni', '_blank')">
+    <div class="top-banner-content">
+        <span class="top-banner-text">🔥 تبلیغات ویژه لینک‌دونی - با ۵۰٪ تخفیف!</span>
+        <span class="top-banner-btn">ثبت تبلیغ ➤</span>
+    </div>
+</div>
+
+<!-- صفحه اصلی -->
+<div id="mainSite" class="main-site">
+    <header class="modern-header" id="mainHeader">
+        <div class="header-container">
+            <div class="logo">
+                <h2 onclick="location.reload()">📌 لینک‌دونی من</h2>
+            </div>
+            
+            <div class="header-search">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInputHeader" placeholder="🔍 جستجوی کانال یا دسته‌بندی...">
+                    <button id="searchBtnHeader">جستجو</button>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" id="showFormBtn" class="btn-add">➕ افزودن کانال</a>
+                <a href="#" id="showNotifBtn" class="btn-notif">🔔 اعلانات</a>
+                <a href="#">درباره ما</a>
+                <a href="#">تماس با ما</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- برچسب‌های اسلایدر -->
+    <div class="tags-slider-container">
+        <div class="tags-header">
+            <h2>🔥 برچسب های برتر وب سایت</h2>
+        </div>
+        <div class="tags-scroll" id="tagsScroll">
+            <span class="tag-item active" data-tag="همه">همه</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="big-banner">
+            <h1>🎯 تبلیغات خود را ثبت کنید</h1>
+            <p>با ثبت تبلیغ، لینک اختصاصی دریافت کنید و در دسته‌بندی مناسب منتشر شوید</p>
+        </div>
+
+        <div id="categoriesContainer"></div>
+        
+        <div class="footer">
+            <p>© ۲۰۲۴ لینک‌دونی من | هر تبلیغ یک لینک یکتا دارد</p>
+        </div>
+    </div>
+</div>
+
+<!-- پاپ آپ اعلانات -->
+<div id="notifModal" class="notif-modal">
+    <div class="notif-modal-content">
+        <!-- سمت راست: لیست گفتگوها -->
+        <div class="notif-sidebar">
+            <div class="notif-sidebar-header">گفتگوها</div>
+            <div class="notif-chat-list" id="notifChatList"></div>
+        </div>
+        <!-- سمت چپ: نمایش پیام‌ها (بدون کادر ارسال) -->
+        <div class="notif-messages-area">
+            <div class="notif-messages-header" id="notifMessagesHeader">
+                <div class="notif-messages-header-avatar" id="notifHeaderAvatar">📢</div>
+                <div class="notif-messages-header-info">
+                    <h4 id="notifHeaderTitle">انتخاب کنید</h4>
+                    <p id="notifHeaderSub">برای مشاهده پیام‌ها یک گفتگو را انتخاب کنید</p>
+                </div>
+            </div>
+            <div class="notif-messages-list" id="notifMessagesList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- پاپ‌آپ فرم ثبت -->
+<div id="formModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">✕</button>
+        <h3 style="margin-bottom: 0.5rem;">✨ ثبت کانال، گروه یا ربات جدید</h3>
+        <p style="color: #ef4444; font-size: 0.85rem;">* فیلدهای ضروری</p>
+        
+        <div class="form-grid">
+            <div class="input-group">
+                <label class="required">نام شما</label>
+                <input type="text" id="firstName" placeholder="نام">
+            </div>
+            <div class="input-group">
+                <label class="required">نام خانوادگی</label>
+                <input type="text" id="lastName" placeholder="نام خانوادگی">
+            </div>
+            <div class="input-group">
+                <label class="required">ایمیل شما</label>
+                <input type="email" id="email" placeholder="example@mail.com">
+            </div>
+            <div class="input-group">
+                <label class="required">نام کانال/پیج/گروه</label>
+                <input type="text" id="channelName" placeholder="مثال: کانال تکنولوژی">
+            </div>
+            <div class="input-group">
+                <label>تعداد اعضا (تقریبی)</label>
+                <input type="number" id="members" placeholder="مثلاً 1200">
+            </div>
+            <div class="input-group">
+                <label class="required">تصویر پروفایل</label>
+                <input type="file" id="imageUpload" accept="image/*">
+                <img id="imagePreview" class="image-preview" style="display:none;" alt="پیش‌نمایش">
+            </div>
+            <div class="input-group">
+                <label>برچسب‌ها (با # جدا کنید)</label>
+                <input type="text" id="hashtags" placeholder="#تکنولوژی #خبری #گیم">
+            </div>
+            <div class="input-group">
+                <label class="required">نوع شبکه اجتماعی</label>
+                <select id="socialType">
+                    <option value="تلگرام">تلگرام</option>
+                    <option value="اینستاگرام">اینستاگرام</option>
+                    <option value="سروش">سروش</option>
+                    <option value="ایتا">ایتا</option>
+                    <option value="گپ">گپ</option>
+                    <option value="روبیکا">روبیکا</option>
+                    <option value="بله">بله</option>
+                    <option value="سایت">سایت</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label class="required">نوع لینک</label>
+                <select id="linkType">
+                    <option value="کانال">کانال</option>
+                    <option value="گروه">گروه</option>
+                    <option value="صفحه">صفحه</option>
+                    <option value="ربات">ربات</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label class="required">آدرس لینک</label>
+                <input type="text" id="linkAddress" placeholder="https://t.me/...">
+            </div>
+            <div class="input-group">
+                <label class="required">آیدی مدیر</label>
+                <input type="text" id="adminId" placeholder="@admin">
+            </div>
+            <div class="input-group">
+                <label class="required">دسته‌بندی</label>
+                <select id="topicCategory">
+                    <option value="پرطرفدار">پرطرفدار</option>
+                    <option value="مذهبی">مذهبی</option>
+                    <option value="سلامت">سلامت</option>
+                    <option value="خبری">خبری</option>
+                    <option value="ورزشی">ورزشی</option>
+                    <option value="شهری">شهری</option>
+                    <option value="موزیک">موزیک</option>
+                    <option value="آموزشی">آموزشی</option>
+                    <option value="فروشگاهی">فروشگاهی</option>
+                    <option value="سرگرمی">سرگرمی</option>
+                    <option value="هنری">هنری</option>
+                    <option value="ربات‌ها">ربات‌ها</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label class="required">توضیحات</label>
+                <textarea id="description" rows="4" placeholder="حداقل ۲۰ کاراکتر توضیح کامل بنویسید..."></textarea>
+            </div>
+        </div>
+
+        <div class="input-group" style="margin-top: 1rem;">
+            <label class="required">پکیج تبلیغاتی</label>
+            <div class="package-buttons" id="packageSelector">
+                <div data-package="رایگان" data-price="۰" class="package-btn">رایگان</div>
+                <div data-package="برنزی" data-price="۳۰۰۰" class="package-btn">برنزی</div>
+                <div data-package="نقره‌ای" data-price="۴۰۰۰" class="package-btn">نقره‌ای</div>
+                <div data-package="الماسی" data-price="۵۰۰۰" class="package-btn">الماسی</div>
+                <div data-package="طلایی" data-price="۶۰۰۰" class="package-btn">طلایی</div>
+            </div>
+        </div>
+
+        <input type="hidden" id="selectedPackageValue">
+        <input type="hidden" id="selectedPackagePrice">
+        
+        <button class="submit-btn" id="submitChannel">✅ ثبت و انتشار در دسته‌بندی</button>
+        
+        <p style="font-size:0.8rem; margin-top:1rem; color:#e05a2a; text-align:center;">
+            ⚠️ کانال‌های غیراخلاقی، سیاسی یا فروش ممبر تأیید نمی‌شوند.
+        </p>
+    </div>
+</div>
+
+<!-- پاپ‌آپ جزئیات تبلیغ (بدون قیمت) -->
+<div id="detailModal" class="detail-modal">
+    <div class="detail-modal-content">
+        <button class="modal-close" id="closeDetailModal">✕</button>
+        <div id="modalDetailInfo"></div>
+    </div>
+</div>
+
+<!-- iframe مخفی برای ارسال به کانال لینک‌دونی من -->
+<iframe id="sendFrame" style="display:none;"></iframe> 
+
+
+<!-- ========== ویجت پشتیبانی ========== -->
+<div class="support-widget">
+    <!-- دکمه شناور -->
+    <div class="support-toggle" id="supportToggle">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+    </div>
+
+    <!-- منوی چت -->
+    <div class="support-menu" id="supportMenu">
+        <div class="support-header">
+            <div class="support-header-info">
+                <div class="support-avatar">💬</div>
+                <div>
+                    <h3>پشتیبانی آنلاین</h3>
+                    <p id="supportStatus">معمولاً در چند دقیقه پاسخ می‌دهیم</p>
+                </div>
+            </div>
+            <button class="support-close" id="supportClose">✕</button>
+        </div>
+
+        <div class="support-body" id="supportBody">
+            <!-- فرم ثبت‌نام اولیه -->
+            <div class="support-register" id="supportRegister">
+                <h4>👋 سلام! لطفاً اطلاعات خود را وارد کنید</h4>
+                <form id="supportUserForm">
+                    <div class="form-field">
+                        <label class="required">نام کامل</label>
+                        <input type="text" id="userFullName" placeholder="مثال: علی محمدی" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="required">شماره تماس</label>
+                        <input type="tel" id="userPhone" placeholder="09123456789" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="required">ایمیل</label>
+                        <input type="email" id="userEmail" placeholder="example@gmail.com" required>
+                    </div>
+                    <div class="form-field">
+                        <label>موضوع (اختیاری)</label>
+                        <input type="text" id="ticketSubject" placeholder="مثلاً: مشکل در ثبت تبلیغ">
+                    </div>
+                    <button type="submit" class="support-submit">شروع گفتگو با پشتیبانی</button>
+                </form>
+            </div>
+
+            <!-- بخش چت (مخفی در ابتدا) -->
+            <div class="support-chat" id="supportChat" style="display: none;">
+                <div class="chat-messages" id="chatMessages"></div>
+                
+                <!-- بخش بازخورد با اموجی -->
+                <div class="feedback-section" id="feedbackSection" style="display: none;">
+                    <p>از پاسخ ما راضی بودید؟</p>
+                    <div class="emoji-container" id="emojiContainer">
+                        <span class="emoji-item" data-rate="1">😞</span>
+                        <span class="emoji-item" data-rate="2">😐</span>
+                        <span class="emoji-item" data-rate="3">😊</span>
+                        <span class="emoji-item" data-rate="4">😍</span>
+                        <span class="emoji-item" data-rate="5">🤩</span>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="پیام خود را بنویسید..." disabled>
+                    <button class="chat-send" id="chatSend" disabled>➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        'use strict';
+        
+        let adsDatabase = [];
+        let nextId = 1;
+        let selectedPackage = "";
+        let selectedPrice = "0";
+        let currentFilter = "همه";
+        let allTags = new Set();
+        let currentNotifChat = "اعلانات تبلیغات";
+        let autoScrollIntervals = []; // برای اتواسکرول اضافه شد
+
+        // داده‌های اعلانات (گفتگوها و پیام‌ها)
+        let notificationsData = {
+            "اعلانات تبلیغات": {
+                name: "اعلانات تبلیغات",
+                avatar: "📢",
+                messages: [
+                    { text: "به کانال اعلانات تبلیغات خوش آمدید!", time: "۱۰:۳۰", isAdmin: true },
+                    { text: "تبلیغ جدید ثبت شد: کالاف دیوتی", time: "۰۹:۱۵", isAdmin: true },
+                    { text: "پکیج طلایی با ۲۰٪ تخفیف", time: "دیروز", isAdmin: true }
+                ]
+            },
+            "لینکدونی من": {
+                name: "لینکدونی من",
+                avatar: "📌",
+                messages: [
+                    { text: "سلام! به کانال لینکدونی من خوش آمدید", time: "۱۱:۰۰", isAdmin: true },
+                    { text: "برای ثبت تبلیغ روی دکمه افزودن کلیک کنید", time: "۱۰:۰۰", isAdmin: true }
+                ]
+            }
+        };
+
+        const categories = {
+            "پرطرفدار": [], "مذهبی": [], "سلامت": [], "خبری": [],
+            "ورزشی": [], "شهری": [], "موزیک": [], "آموزشی": [],
+            "فروشگاهی": [], "سرگرمی": [], "هنری": [], "ربات‌ها": []
+        };
+
+        function getSocialIcon(social) {
+            const icons = {
+                "تلگرام": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 4.5L2 12.5L9.5 14.5L12.5 21.5L21.5 4.5Z"/><path d="M9.5 14.5L18 7"/></svg>',
+                "اینستاگرام": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="18" y1="6" x2="18" y2="6"/></svg>',
+                "سروش": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+                "ایتا": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="12" cy="12" r="3"/></svg>',
+                "گپ": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4 10-10 10a10 10 0 0 1-10-10c0-5.5 4.5-10 10-10z"/><path d="M8 12h8M12 8v8"/></svg>',
+                "روبیکا": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>',
+                "بله": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+                "سایت": '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+            };
+            return icons[social] || '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>';
+        }
+
+        function getCategoryIcon(cat) {
+            const map = {
+                "پرطرفدار": "🔥", "مذهبی": "🕌", "سلامت": "💚", "خبری": "📰",
+                "ورزشی": "⚽", "شهری": "🏙️", "موزیک": "🎵", "آموزشی": "📚",
+                "فروشگاهی": "🛒", "سرگرمی": "🎮", "هنری": "🎨", "ربات‌ها": "🤖"
+            };
+            return map[cat] || "📌";
+        }
+
+        function isVipPackage(pkg) {
+            return pkg && pkg !== "رایگان";
+        }
+
+        function rebuildCategories() {
+            Object.keys(categories).forEach(cat => categories[cat] = []);
+            adsDatabase.forEach(ad => {
+                if (categories[ad.category]) {
+                    categories[ad.category].push(ad);
+                }
+                if (isVipPackage(ad.package) && ad.category !== "پرطرفدار") {
+                    if (!categories["پرطرفدار"].some(a => a.id === ad.id)) {
+                        categories["پرطرفدار"].push(ad);
+                    }
+                }
+            });
+        }
+
+        function extractTags() {
+            allTags.clear();
+            allTags.add("همه");
+            adsDatabase.forEach(ad => {
+                if (ad.hashtags) {
+                    const tags = ad.hashtags.split('#').filter(t => t.trim());
+                    tags.forEach(tag => allTags.add(tag.trim()));
+                }
+                if (ad.category) allTags.add(ad.category);
+                if (ad.social) allTags.add(ad.social);
+                if (ad.type) allTags.add(ad.type);
+            });
+        }
+
+        function renderTags() {
+            const tagsScroll = document.getElementById('tagsScroll');
+            if (!tagsScroll) return;
+            
+            extractTags();
+            tagsScroll.innerHTML = '';
+            
+            Array.from(allTags).forEach(tag => {
+                const tagEl = document.createElement('span');
+                tagEl.className = 'tag-item';
+                if (tag === "همه") tagEl.classList.add('active');
+                tagEl.dataset.tag = tag;
+                tagEl.textContent = tag.length > 20 ? tag.substring(0, 20) + '...' : tag;
+                tagsScroll.appendChild(tagEl);
+                
+                tagEl.addEventListener("click", () => {
+                    document.querySelectorAll('.tag-item').forEach(t => t.classList.remove('active'));
+                    tagEl.classList.add('active');
+                    currentFilter = tag;
+                    renderCategories(tag);
+                });
+            });
+        }
+
+        function saveData() {
+            localStorage.setItem("linkdoni_ads", JSON.stringify(adsDatabase));
+            localStorage.setItem("linkdoni_nextId", nextId.toString());
+        }
+
+        function loadData() {
+            const savedAds = localStorage.getItem("linkdoni_ads");
+            if (savedAds) {
+                try {
+                    adsDatabase = JSON.parse(savedAds);
+                    nextId = parseInt(localStorage.getItem("linkdoni_nextId")) || adsDatabase.length + 1;
+                    rebuildCategories();
+                } catch (e) {
+                    initSampleData();
+                }
+            } else {
+                initSampleData();
+            }
+            renderTags();
+            renderCategories();
+        }
+
+        function initSampleData() {
+            adsDatabase = [
+                { id: 1, name: "CALLOFDUTYMOBILE", desc: "کانال آموزش بازی کالاف دیوتی موبایل", avatar: "https://randomuser.me/api/portraits/men/32.jpg", social: "تلگرام", link: "https://t.me/callofduty", category: "سرگرمی", package: "طلایی", type: "کانال", members: "15000", adminId: "admin", views: "0", hashtags: "گیم" },
+                { id: 2, name: "ربات تلگرام شاپ", desc: "ربات فروشگاهی اتوماتیک", avatar: "https://randomuser.me/api/portraits/men/1.jpg", social: "تلگرام", link: "https://t.me/shopbot", category: "ربات‌ها", package: "الماسی", type: "ربات", members: "800", adminId: "admin", views: "0", hashtags: "ربات" },
+                { id: 3, name: "مریم رضایی", desc: "توسعه‌دهنده فرانت‌اند", avatar: "https://randomuser.me/api/portraits/women/68.jpg", social: "اینستاگرام", link: "https://instagram.com/maryam", category: "پرطرفدار", package: "رایگان", type: "صفحه", members: "5000", adminId: "maryam", views: "0", hashtags: "برنامه‌نویسی" },
+                { id: 4, name: "اخبار فوری", desc: "جدیدترین اخبار ایران و جهان", avatar: "https://randomuser.me/api/portraits/men/45.jpg", social: "تلگرام", link: "https://t.me/news", category: "خبری", package: "نقره‌ای", type: "کانال", members: "25000", adminId: "news", views: "0", hashtags: "خبر" }
+            ];
+            nextId = 5;
+            rebuildCategories();
+            saveData();
+        }
+
+        // اتواسکرول دونه به دونه از راست به چپ هر 5 ثانیه - اضافه شد
+        function startAutoScrollForContainer(container) {
+            if (!container) return;
+            const cards = container.querySelectorAll('.card-item');
+            if (cards.length === 0) return;
+            
+            let currentIndex = 0;
+            const interval = setInterval(() => {
+                if (cards.length === 0) return;
+                currentIndex = (currentIndex + 1) % cards.length;
+                cards[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }, 5000);
+            
+            autoScrollIntervals.push(interval);
+            container._autoScrollInterval = interval;
+        }
+
+        function createInfiniteScrollCards(cardsArray) {
+            if (!cardsArray.length) return null;
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = 'cards-scroll-wrapper';
+            
+            const container = document.createElement('div');
+            container.className = 'cards-scroll-x';
+            
+            const allCards = [...cardsArray, ...cardsArray];
+            
+            allCards.forEach(ad => {
+                const cardEl = createCardElement(ad);
+                container.appendChild(cardEl);
+            });
+            
+            wrapper.appendChild(container);
+            
+            let scrollAmount = 0;
+            let animationId = null;
+            const scrollSpeed = 0.6;
+            
+            function autoScroll() {
+                if (container.scrollWidth > container.clientWidth) {
+                    scrollAmount += scrollSpeed;
+                    if (scrollAmount >= container.scrollWidth / 2) {
+                        scrollAmount = 0;
+                        container.scrollLeft = 0;
+                    } else {
+                        container.scrollLeft = scrollAmount;
+                    }
+                }
+                animationId = requestAnimationFrame(autoScroll);
+            }
+            
+            container.addEventListener('mouseenter', () => {
+                if (animationId) cancelAnimationFrame(animationId);
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                animationId = requestAnimationFrame(autoScroll);
+            });
+            
+            animationId = requestAnimationFrame(autoScroll);
+            wrapper._animationId = animationId;
+            
+            // اتواسکرول دونه به دونه اضافه شد
+            startAutoScrollForContainer(container);
+            
+            return wrapper;
+        }
+        
+        function createCardElement(ad) {
+            const cardEl = document.createElement("div");
+            cardEl.className = "card-item";
+            cardEl.onclick = () => showAdInModal(ad.id);
+
+            const shortDesc = ad.desc.length > 80 ? ad.desc.substring(0, 80) + '...' : ad.desc;
+            
+            // اضافه شدن تعداد بازدید به کارت
+            cardEl.innerHTML = `
+                ${isVipPackage(ad.package) ? '<div class="vip-badge">⭐ ویژه</div>' : ''}
+                <div class="social-badge">${getSocialIcon(ad.social)} ${ad.social}</div>
+                <img class="avatar-circle" src="${ad.avatar}" alt="${ad.name}"
+                     onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(ad.name.substring(0,2))}&background=ff7e5e&color=fff'">
+                <div class="card-name">${ad.name}</div>
+                <div class="card-desc">${shortDesc}</div>
+                <div class="card-stats">
+                    <span>👥 ${ad.members}</span>
+                    <span class="stat-view">👁️ ${ad.views || 0}</span>
+                </div>
+            `;
+            
+            return cardEl;
+        }
+
+        function renderCategories(filterTag = "همه") {
+            const container = document.getElementById("categoriesContainer");
+            if (!container) return;
+            
+            // پاک کردن اتواسکرول‌های قبلی
+            autoScrollIntervals.forEach(interval => clearInterval(interval));
+            autoScrollIntervals = [];
+            
+            document.querySelectorAll('.cards-scroll-wrapper').forEach(wrapper => {
+                if (wrapper._animationId) cancelAnimationFrame(wrapper._animationId);
+            });
+            
+            container.innerHTML = "";
+            let hasContent = false;
+
+            Object.entries(categories).forEach(([catName, cards]) => {
+                let displayCards = cards;
+                
+                if (filterTag !== "همه") {
+                    displayCards = cards.filter(ad => {
+                        return ad.category === filterTag || 
+                               ad.type === filterTag || 
+                               ad.social === filterTag ||
+                               (ad.hashtags && ad.hashtags.includes(filterTag));
+                    });
+                }
+
+                if (displayCards.length === 0) return;
+                hasContent = true;
+
+                const section = document.createElement("div");
+                section.className = "category-section";
+
+                const title = document.createElement("h3");
+                title.className = "category-title";
+                title.innerHTML = `${getCategoryIcon(catName)} ${catName}`;
+
+                const scrollWrapper = createInfiniteScrollCards(displayCards);
+                if (scrollWrapper) {
+                    section.appendChild(title);
+                    section.appendChild(scrollWrapper);
+                    container.appendChild(section);
+                }
+            });
+
+            if (!hasContent) {
+                container.innerHTML = '<div class="no-results">😕 نتیجه‌ای یافت نشد.</div>';
+            }
+        }
+
+        function showAdInModal(adId) {
+            const ad = adsDatabase.find(a => a.id === adId);
+            if (!ad) return;
+
+            const modal = document.getElementById("detailModal");
+            const modalInfo = document.getElementById("modalDetailInfo");
+
+            modalInfo.innerHTML = `
+                <div style="text-align:center;">
+                    <img src="${ad.avatar}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:1rem; border:3px solid #ff7e5e;">
+                    <h3 style="margin-bottom:0.5rem;">${ad.name}</h3>
+                    ${isVipPackage(ad.package) ? '<span style="background:#ef4444; color:white; padding:0.2rem 0.8rem; border-radius:20px; font-size:0.7rem;">ویژه</span>' : ''}
+                    <div style="background:#f8fafc; padding:1rem; border-radius:1rem; margin:1rem 0;">${ad.desc}</div>
+                    <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                        <div style="display:flex; justify-content:space-between; padding:0.5rem; background:#f1f5f9; border-radius:0.8rem;"><span>تعداد اعضا</span><strong>${ad.members}</strong></div>
+                        <div style="display:flex; justify-content:space-between; padding:0.5rem; background:#f1f5f9; border-radius:0.8rem;"><span>بازدید</span><strong>${ad.views || "۰"}</strong></div>
+                        <div style="display:flex; justify-content:space-between; padding:0.5rem; background:#f1f5f9; border-radius:0.8rem;"><span>دسته‌بندی</span><strong>${ad.category}</strong></div>
+                        <div style="display:flex; justify-content:space-between; padding:0.5rem; background:#f1f5f9; border-radius:0.8rem;"><span>شبکه اجتماعی</span><strong>${ad.social}</strong></div>
+                    </div>
+                    <div style="margin:1rem 0;">
+                        <div style="background:#f1f5f9; padding:0.5rem; border-radius:0.8rem; font-size:0.7rem; word-break:break-all;">${window.location.origin}${window.location.pathname}?ad=${ad.id}</div>
+                        <button onclick="navigator.clipboard.writeText('${window.location.origin}${window.location.pathname}?ad=${ad.id}').then(()=>alert('لینک کپی شد!'))" style="margin-top:0.5rem; padding:0.3rem 1rem; background:#e2e8f0; border:none; border-radius:2rem; cursor:pointer; width:100%;">کپی لینک</button>
+                    </div>
+                    <a href="${ad.link}" target="_blank" style="display:block; background:#ff7e5e; color:white; padding:0.7rem; border-radius:2rem; text-decoration:none;">مشاهده لینک اصلی</a>
+                </div>
+            `;
+
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        // ==================== اعلانات ====================
+        function renderNotifChats() {
+            const container = document.getElementById("notifChatList");
+            if (!container) return;
+            
+            const chats = Object.keys(notificationsData);
+            container.innerHTML = chats.map(chatName => `
+                <div class="notif-chat-item ${currentNotifChat === chatName ? 'active' : ''}" onclick="selectNotifChat('${chatName}')">
+                    <div class="notif-chat-avatar">${notificationsData[chatName].avatar}</div>
+                    <div class="notif-chat-info">
+                        <div class="notif-chat-name">${chatName}</div>
+                        <div class="notif-chat-last">${notificationsData[chatName].messages[notificationsData[chatName].messages.length-1]?.text.substring(0, 40) || ''}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectNotifChat(chatName) {
+            currentNotifChat = chatName;
+            renderNotifChats();
+            
+            const chat = notificationsData[chatName];
+            document.getElementById("notifHeaderAvatar").innerHTML = chat.avatar;
+            document.getElementById("notifHeaderTitle").innerHTML = chat.name;
+            document.getElementById("notifHeaderSub").innerHTML = `${chat.messages.length} پیام`;
+            
+            const messagesContainer = document.getElementById("notifMessagesList");
+            messagesContainer.innerHTML = chat.messages.map(msg => `
+                <div class="notif-message-item received">
+                    <div class="notif-message-bubble">
+                        ${msg.text}
+                        <div style="font-size:0.6rem; color:#8e9eae; margin-top:0.2rem;">${msg.time}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function openNotifModal() {
+            renderNotifChats();
+            if (currentNotifChat) selectNotifChat(currentNotifChat);
+            document.getElementById("notifModal").classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeNotifModal() {
+            document.getElementById("notifModal").classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        // ==================== ارسال به کانال لینکدونی من ====================
+        function sendToChannel(type, content, caption = "") {
+            const frame = document.getElementById("sendFrame");
+            let url = "sendtochannel.html?";
+            
+            if (type === "text") {
+                url += `type=text&text=${encodeURIComponent(content)}`;
+            } else if (type === "image") {
+                url += `type=image&image=${encodeURIComponent(content)}&caption=${encodeURIComponent(caption)}`;
+            } else if (type === "imageWithCaption") {
+                url += `type=image&image=${encodeURIComponent(content.image)}&caption=${encodeURIComponent(content.caption)}`;
+            }
+            
+            frame.src = url;
+            
+            // اضافه کردن پیام به اعلانات
+            if (notificationsData["لینکدونی من"]) {
+                const now = new Date();
+                const time = `${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+                let messageText = "";
+                if (type === "text") messageText = content;
+                else if (type === "image") messageText = `📷 تصویر: ${caption || "بدون کپشن"}`;
+                else messageText = `📷 تصویر با کپشن: ${content.caption || "بدون کپشن"}`;
+                
+                notificationsData["لینکدونی من"].messages.push({
+                    text: messageText,
+                    time: time,
+                    isAdmin: true
+                });
+            }
+            
+            alert(`✅ پیام به کانال لینکدونی من ارسال شد!`);
+        }
+
+        function performSearch(query) {
+            currentFilter = query;
+            renderCategories(query);
+        }
+
+        // هدر اسکرول (ناپدید شدن) - اضافه شد
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.classList.add('hide');
+            } else {
+                header.classList.remove('hide');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Event Listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            loadData();
+
+            const formModal = document.getElementById("formModal");
+            const detailModal = document.getElementById("detailModal");
+            const notifModal = document.getElementById("notifModal");
+
+            document.getElementById("showFormBtn").addEventListener("click", (e) => {
+                e.preventDefault();
+                formModal.classList.add("show");
+                document.body.style.overflow = "hidden";
+            });
+
+            document.getElementById("showNotifBtn").addEventListener("click", (e) => {
+                e.preventDefault();
+                openNotifModal();
+            });
+
+            document.getElementById("closeModal").addEventListener("click", () => {
+                formModal.classList.remove("show");
+                document.body.style.overflow = "";
+            });
+
+            document.getElementById("closeDetailModal").addEventListener("click", () => {
+                detailModal.classList.remove("show");
+                document.body.style.overflow = "";
+            });
+
+            notifModal.addEventListener("click", (e) => {
+                if (e.target === notifModal) closeNotifModal();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    formModal.classList.remove("show");
+                    detailModal.classList.remove("show");
+                    notifModal.classList.remove("show");
+                    document.body.style.overflow = "";
+                }
+            });
+
+            document.getElementById("imageUpload")?.addEventListener("change", function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const preview = document.getElementById("imagePreview");
+                        preview.src = event.target.result;
+                        preview.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            document.querySelectorAll(".package-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    document.querySelectorAll(".package-btn").forEach(b => b.classList.remove("selected"));
+                    this.classList.add("selected");
+                    selectedPackage = this.getAttribute("data-package");
+                    selectedPrice = this.getAttribute("data-price");
+                    document.getElementById("selectedPackageValue").value = selectedPackage;
+                    document.getElementById("selectedPackagePrice").value = selectedPrice;
+                });
+            });
+
+            document.getElementById("submitChannel").addEventListener("click", () => {
+                const firstName = document.getElementById("firstName").value.trim();
+                const lastName = document.getElementById("lastName").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const channelName = document.getElementById("channelName").value.trim();
+                const linkAddress = document.getElementById("linkAddress").value.trim();
+                const description = document.getElementById("description").value.trim();
+                const socialType = document.getElementById("socialType").value;
+                const linkType = document.getElementById("linkType").value;
+                const topic = document.getElementById("topicCategory").value;
+                const members = document.getElementById("members").value;
+                const adminId = document.getElementById("adminId").value.trim();
+                const hashtags = document.getElementById("hashtags").value.trim();
+                const imageFile = document.getElementById("imageUpload").files[0];
+
+                if (!firstName || !lastName || !email || !channelName || !linkAddress || !description || !adminId) {
+                    alert("❌ لطفاً تمام فیلدهای ضروری را پر کنید.");
+                    return;
+                }
+
+                if (description.length < 20) {
+                    alert("❌ توضیحات باید حداقل ۲۰ کاراکتر باشد.");
+                    return;
+                }
+
+                if (!selectedPackage) {
+                    alert("❌ لطفاً یک پکیج انتخاب کنید.");
+                    return;
+                }
+
+                const newId = nextId++;
+                let avatarUrl = `https://ui-avatars.com/api/?background=ff7e5e&color=fff&name=${encodeURIComponent(channelName.substring(0, 2))}`;
+
+                const saveAd = (imgUrl) => {
+                    const newAd = {
+                        id: newId, name: channelName, desc: description, avatar: imgUrl,
+                        link: linkAddress, type: linkType, social: socialType,
+                        package: selectedPackage, category: topic, members: members || "جدید",
+                        firstName, lastName, email, adminId, views: 0,
+                        hashtags: hashtags
+                    };
+
+                    // بررسی عدم ثبت دوباره
+                    const exists = adsDatabase.some(ad => ad.link === linkAddress && ad.name === channelName);
+                    if (exists) {
+                        alert("❌ این تبلیغ قبلاً ثبت شده است!");
+                        return;
+                    }
+
+                    adsDatabase.push(newAd);
+                    rebuildCategories();
+                    saveData();
+                    renderTags();
+                    renderCategories(currentFilter);
+
+                    // ارسال اعلان به کانال اعلانات تبلیغات
+                    const now = new Date();
+                    const time = `${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+                    if (notificationsData["اعلانات تبلیغات"]) {
+                        notificationsData["اعلانات تبلیغات"].messages.push({
+                            text: `تبلیغ جدید: ${channelName} (${selectedPackage})`,
+                            time: time,
+                            isAdmin: true
+                        });
+                    }
+
+                    formModal.classList.remove("show");
+                    document.body.style.overflow = "";
+                    
+                    setTimeout(() => alert(`✅ تبلیغ با موفقیت ثبت شد!`), 300);
+
+                    document.getElementById("firstName").value = "";
+                    document.getElementById("lastName").value = "";
+                    document.getElementById("email").value = "";
+                    document.getElementById("channelName").value = "";
+                    document.getElementById("linkAddress").value = "";
+                    document.getElementById("description").value = "";
+                    document.getElementById("members").value = "";
+                    document.getElementById("adminId").value = "";
+                    document.getElementById("hashtags").value = "";
+                    document.getElementById("imagePreview").style.display = "none";
+                    document.getElementById("imageUpload").value = "";
+                    document.querySelectorAll(".package-btn").forEach(b => b.classList.remove("selected"));
+                    selectedPackage = "";
+                    selectedPrice = "";
+                };
+
+                if (imageFile) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => saveAd(ev.target.result);
+                    reader.readAsDataURL(imageFile);
+                } else {
+                    saveAd(avatarUrl);
+                }
+            });
+
+            document.getElementById("searchBtnHeader").addEventListener("click", () => {
+                const query = document.getElementById("searchInputHeader").value.trim().toLowerCase();
+                performSearch(query);
+            });
+
+            document.getElementById("searchInputHeader").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    const query = document.getElementById("searchInputHeader").value.trim().toLowerCase();
+                    performSearch(query);
+                }
+            });
+        });
+
+        // توابع گلوبال
+        window.selectNotifChat = selectNotifChat;
+        window.closeNotifModal = closeNotifModal;
+        window.sendToChannel = sendToChannel;
+    })();
+
+    // ==================== تبلیغات شناور ====================
+let floatingAdInterval = null;
+let currentFloatingIndex = 0;
+
+function startFloatingAdRotation() {
+    if (floatingAdInterval) clearInterval(floatingAdInterval);
+    
+    const vipAds = adsDatabase.filter(ad => isVipPackage(ad.package));
+    if (vipAds.length === 0) return;
+    
+    function showNextAd() {
+        if (vipAds.length === 0) return;
+        currentFloatingIndex = (currentFloatingIndex + 1) % vipAds.length;
+        const ad = vipAds[currentFloatingIndex];
+        let floatingDiv = document.getElementById("floatingAd");
+        
+        if (!floatingDiv) {
+            // ایجاد تبلیغ شناور اگر وجود نداشت
+            floatingDiv = document.createElement('div');
+            floatingDiv.id = "floatingAd";
+            floatingDiv.className = "floating-ad";
+            floatingDiv.innerHTML = `
+                <button class="close-floating" onclick="closeFloatingAd()">✕</button>
+                <div id="floatingAdContent"></div>
+            `;
+            document.body.appendChild(floatingDiv);
+        }
+        
+        const contentDiv = document.getElementById("floatingAdContent");
+        if (contentDiv) {
+            contentDiv.innerHTML = `
+                <img class="floating-ad-media" src="${ad.avatar}" alt="${ad.name}">
+                <div class="floating-ad-content">
+                    <div class="floating-ad-title">${ad.name}</div>
+                    <div class="floating-ad-desc">${ad.desc.substring(0, 60)}${ad.desc.length > 60 ? '...' : ''}</div>
+                    <button class="floating-ad-btn" onclick="event.stopPropagation(); window.open('${ad.link}', '_blank'); incrementView(${ad.id}); closeFloatingAd();">مشاهده ➤</button>
+                </div>
+            `;
+        }
+        floatingDiv.style.display = "block";
+        
+        // بستن خودکار بعد از 8 ثانیه
+        setTimeout(() => {
+            if (floatingDiv && floatingDiv.style.display !== "none") {
+                floatingDiv.style.display = "none";
+            }
+        }, 8000);
+    }
+    
+    showNextAd();
+    floatingAdInterval = setInterval(showNextAd, 10000);
+}
+
+function closeFloatingAd() {
+    const floatingDiv = document.getElementById("floatingAd");
+    if (floatingDiv) floatingDiv.style.display = "none";
+}
+
+function incrementView(adId) {
+    const ad = adsDatabase.find(a => a.id === adId);
+    if (ad) {
+        ad.views = (parseInt(ad.views) || 0) + 1;
+        saveData();
+        renderCategories(currentFilter);
+    }
+}
+
+// این تابع رو داخل loadData() بعد از load کردن داده‌ها صدا بزن
+// startFloatingAdRotation();ظظظظظظظظظظظظظ
+
+// جلوگیری از اسکرول صفحه وقتی روی کارت‌ها اسکرول میشه
+document.querySelectorAll('.cards-scroll-x').forEach(scrollDiv => {
+    scrollDiv.addEventListener('wheel', (e) => {
+        const delta = e.deltaX || e.deltaY;
+        scrollDiv.scrollLeft += delta;
+        e.preventDefault();
+    }, { passive: false });
+})
+
+
+
+
+</script>
+
+
+
+<script>
+(function() {
+    'use strict';
+
+    // ========== متغیرها ==========
+    const toggle = document.getElementById('supportToggle');
+    const menu = document.getElementById('supportMenu');
+    const closeBtn = document.getElementById('supportClose');
+    const registerForm = document.getElementById('supportUserForm');
+    const registerDiv = document.getElementById('supportRegister');
+    const chatDiv = document.getElementById('supportChat');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    const feedbackSection = document.getElementById('feedbackSection');
+    const emojiContainer = document.getElementById('emojiContainer');
+    const supportStatus = document.getElementById('supportStatus');
+
+    let userName = '';
+    let userPhone = '';
+    let userEmail = '';
+    let ticketSubject = '';
+    let chatActive = false;
+    let ticketId = '';
+    let lastMessageCount = 0;
+    let pollInterval = null;
+    let typingCheckInterval = null;
+    let userTypingTimer = null;
+
+    // ========== ذخیره‌سازی تیکت‌ها ==========
+    function saveTicket(ticketData) {
+        let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+        ticketId = '#' + (tickets.length + 1);
+        
+        const newTicket = {
+            id: ticketId,
+            ...ticketData,
+            status: 'open',
+            createdAt: new Date().toISOString(),
+            messages: [],
+            userTyping: false,
+            operatorTyping: false
+        };
+        
+        tickets.push(newTicket);
+        localStorage.setItem('supportTickets', JSON.stringify(tickets));
+        
+        return newTicket;
+    }
+
+    function addMessageToTicket(message, isUser = true) {
+        let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+        const ticketIndex = tickets.findIndex(t => t.id === ticketId);
+        
+        if (ticketIndex !== -1) {
+            tickets[ticketIndex].messages.push({
+                text: message,
+                isUser: isUser,
+                time: new Date().toISOString()
+            });
+            localStorage.setItem('supportTickets', JSON.stringify(tickets));
+            lastMessageCount = tickets[ticketIndex].messages.length;
+        }
+    }
+
+    // ========== دریافت پیام‌های جدید از ادمین ==========
+    function checkNewAdminMessages() {
+        if (!chatActive || !ticketId) return;
+        
+        let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+        const ticket = tickets.find(t => t.id === ticketId);
+        
+        if (ticket && ticket.messages) {
+            // دریافت پیام‌های جدید ادمین
+            if (ticket.messages.length > lastMessageCount) {
+                const newMessages = ticket.messages.slice(lastMessageCount);
+                
+                newMessages.forEach(msg => {
+                    if (!msg.isUser) {
+                        addMessageToChat(msg.text, false, msg.time);
+                        
+                        // نمایش نام اپراتور در status
+                        if (ticket.operatorName) {
+                            supportStatus.textContent = `💬 ${ticket.operatorName} پاسخ داد`;
+                        } else {
+                            supportStatus.textContent = '💬 اپراتور پاسخ داد';
+                        }
+                        
+                        // نمایش بخش بازخورد
+                        feedbackSection.style.display = 'block';
+                    }
+                });
+                
+                lastMessageCount = ticket.messages.length;
+            }
+            
+            // بررسی بسته شدن تیکت
+            if (ticket.status === 'closed' && chatActive) {
+                chatActive = false;
+                chatInput.disabled = true;
+                chatSend.disabled = true;
+                supportStatus.textContent = 'تیکت بسته شد';
+                addMessageToChat('تیکت توسط اپراتور بسته شد. متشکریم 🙏', false);
+                feedbackSection.style.display = 'block';
+                clearInterval(pollInterval);
+            }
+            
+            // به‌روزرسانی نام اپراتور در هدر
+            if (ticket.operatorName) {
+                supportStatus.textContent = `💬 ${ticket.operatorName} - پشتیبانی آنلاین`;
+            }
+        }
+    }
+
+    // ========== بررسی وضعیت تایپ اپراتور ==========
+    function checkOperatorTyping() {
+        if (!chatActive || !ticketId) return;
+        
+        let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+        const ticket = tickets.find(t => t.id === ticketId);
+        
+        if (ticket) {
+            const isTyping = ticket.operatorTyping && (Date.now() - ticket.operatorTypingTime < 2000);
+            
+            if (isTyping) {
+                if (ticket.operatorName) {
+                    supportStatus.innerHTML = `✏️ ${ticket.operatorName} در حال نوشتن...`;
+                } else {
+                    supportStatus.innerHTML = '✏️ اپراتور در حال نوشتن...';
+                }
+            } else {
+                if (ticket.operatorName) {
+                    supportStatus.textContent = `💬 ${ticket.operatorName} - پشتیبانی آنلاین`;
+                } else {
+                    supportStatus.textContent = '💬 منتظر پاسخ اپراتور...';
+                }
+            }
+        }
+    }
+
+    function addMessageToChat(text, isUser, timeString = null) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'support'}`;
+        
+        const displayTime = timeString ? 
+            new Date(timeString).toLocaleTimeString('fa-IR', {hour: '2-digit', minute: '2-digit'}) : 
+            getCurrentTime();
+        
+        messageDiv.innerHTML = `
+            <div class="message-avatar">${isUser ? '👤' : '💬'}</div>
+            <div class="message-bubble">
+                ${text}
+                <div class="message-time">${displayTime}</div>
+            </div>
+        `;
+        
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getCurrentTime() {
+        const now = new Date();
+        return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    function showNotification(message, isSuccess = true) {
+        const notif = document.createElement('div');
+        notif.className = 'support-notification';
+        notif.style.background = isSuccess ? '#10b981' : '#ef4444';
+        notif.textContent = message;
+        document.body.appendChild(notif);
+        
+        setTimeout(() => notif.remove(), 3000);
+    }
+
+    function startChat(fullName, phone, email, subject) {
+        userName = fullName;
+        userPhone = phone;
+        userEmail = email;
+        ticketSubject = subject || 'بدون موضوع';
+        chatActive = true;
+        
+        // ذخیره تیکت
+        const ticket = saveTicket({
+            name: fullName,
+            phone: phone,
+            email: email,
+            subject: ticketSubject
+        });
+        
+        ticketId = ticket.id;
+        lastMessageCount = 0;
+        
+        registerDiv.style.display = 'none';
+        chatDiv.style.display = 'flex';
+        chatMessages.innerHTML = '';
+        
+        supportStatus.textContent = 'تیکت ' + ticketId + ' - منتظر پاسخ اپراتور';
+        
+        chatInput.disabled = false;
+        chatSend.disabled = false;
+        
+        showNotification('✅ تیکت ' + ticketId + ' ثبت شد. منتظر پاسخ اپراتور باشید');
+        
+        // شروع polling ها
+        if (pollInterval) clearInterval(pollInterval);
+        pollInterval = setInterval(checkNewAdminMessages, 2000);
+        
+        if (typingCheckInterval) clearInterval(typingCheckInterval);
+        typingCheckInterval = setInterval(checkOperatorTyping, 1000);
+    }
+
+    // ========== Event Listeners ==========
+    
+    toggle.addEventListener('click', () => {
+        menu.classList.toggle('open');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        menu.classList.remove('open');
+        if (pollInterval) clearInterval(pollInterval);
+        if (typingCheckInterval) clearInterval(typingCheckInterval);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+            menu.classList.remove('open');
+        }
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const fullName = document.getElementById('userFullName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const subject = document.getElementById('ticketSubject').value.trim();
+        
+        if (!fullName || !phone || !email) {
+            showNotification('❌ لطفاً فیلدهای ضروری را پر کنید', false);
+            return;
+        }
+        
+        if (!/^09\d{9}$/.test(phone)) {
+            showNotification('❌ شماره موبایل نامعتبر است', false);
+            return;
+        }
+        
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showNotification('❌ ایمیل نامعتبر است', false);
+            return;
+        }
+        
+        startChat(fullName, phone, email, subject);
+    });
+
+    function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message || !chatActive) return;
+        
+        addMessageToChat(message, true);
+        addMessageToTicket(message, true);
+        
+        chatInput.value = '';
+        supportStatus.textContent = 'پیام شما ارسال شد - منتظر پاسخ اپراتور';
+    }
+
+    chatSend.addEventListener('click', sendMessage);
+    
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    // ========== تشخیص تایپ کاربر ==========
+    chatInput.addEventListener('input', () => {
+        if (!chatActive || !ticketId) return;
+        
+        let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+        const ticketIndex = tickets.findIndex(t => t.id === ticketId);
+        
+        if (ticketIndex !== -1) {
+            tickets[ticketIndex].userTyping = true;
+            tickets[ticketIndex].userTypingTime = Date.now();
+            localStorage.setItem('supportTickets', JSON.stringify(tickets));
+            
+            clearTimeout(userTypingTimer);
+            userTypingTimer = setTimeout(() => {
+                let freshTickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+                const freshIndex = freshTickets.findIndex(t => t.id === ticketId);
+                if (freshIndex !== -1) {
+                    freshTickets[freshIndex].userTyping = false;
+                    localStorage.setItem('supportTickets', JSON.stringify(freshTickets));
+                }
+            }, 2000);
+        }
+    });
+
+    // بازخورد با اموجی
+    if (emojiContainer) {
+        emojiContainer.addEventListener('click', (e) => {
+            const emoji = e.target.closest('.emoji-item');
+            if (!emoji) return;
+            
+            const rate = emoji.dataset.rate;
+            
+            document.querySelectorAll('.emoji-item').forEach(e => e.classList.remove('selected'));
+            emoji.classList.add('selected');
+            
+            showNotification('✅ بازخورد شما ثبت شد. متشکریم!');
+            
+            let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+            const ticketIndex = tickets.findIndex(t => t.id === ticketId);
+            if (ticketIndex !== -1) {
+                tickets[ticketIndex].feedback = rate;
+                localStorage.setItem('supportTickets', JSON.stringify(tickets));
+            }
+            
+            setTimeout(() => {
+                feedbackSection.style.display = 'none';
+            }, 2000);
+        });
+    }
+
+})();
+// ========== دریافت پیام‌های جدید از ادمین ==========
+function checkNewAdminMessages() {
+    if (!chatActive || !ticketId) return;
+    
+    let tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+    const ticket = tickets.find(t => t.id === ticketId);
+    
+    if (ticket && ticket.messages) {
+        // دریافت پیام‌های جدید ادمین
+        if (ticket.messages.length > lastMessageCount) {
+            const newMessages = ticket.messages.slice(lastMessageCount);
+            
+            newMessages.forEach(msg => {
+                if (!msg.isUser) {
+                    addMessageToChat(msg.text, false, msg.time);
+                    
+                    // نمایش نام اپراتور در status
+                    if (ticket.operatorName) {
+                        supportStatus.textContent = `💬 ${ticket.operatorName} پاسخ داد`;
+                    } else {
+                        supportStatus.textContent = '💬 اپراتور پاسخ داد';
+                    }
+                    
+                    // ❌ حذف شده: دیگه اینجا بازخورد نمایش داده نشه
+                    // feedbackSection.style.display = 'block';
+                }
+            });
+            
+            lastMessageCount = ticket.messages.length;
+        }
+        
+        // ✅ بررسی بسته شدن تیکت - بازخورد فقط اینجا نمایش داده بشه
+        if (ticket.status === 'closed' && chatActive) {
+            chatActive = false;
+            chatInput.disabled = true;
+            chatSend.disabled = true;
+            supportStatus.textContent = '✅ تیکت بسته شد';
+            addMessageToChat('تیکت توسط اپراتور بسته شد. متشکریم 🙏', false);
+            
+            // ✅ نمایش بخش بازخورد فقط وقتی تیکت بسته میشه
+            feedbackSection.style.display = 'block';
+            
+            clearInterval(pollInterval);
+        }
+        
+        // به‌روزرسانی نام اپراتور در هدر
+        if (ticket.operatorName && ticket.status === 'open') {
+            supportStatus.textContent = `💬 ${ticket.operatorName} - پشتیبانی آنلاین`;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
